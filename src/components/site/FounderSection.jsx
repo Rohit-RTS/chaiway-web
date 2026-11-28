@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Heart, Lightbulb, Target, Star, Shield, Instagram } from "lucide-react";
 import { CONTACT } from "@/lib/contact";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const values = [
   {
@@ -58,17 +59,19 @@ const timelineEvents = [
 ];
 
 export function FounderSection() {
+  const isMobile = useIsMobile();
+
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-16 sm:py-20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
 
         {/* Founder */}
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-14">
           <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            initial={isMobile ? { opacity: 0, y: 16 } : { opacity: 0, x: -16 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isMobile ? 0.38 : 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="text-center flex flex-col items-center"
           >
             <span className="chip mb-5 inline-flex">Founder's Message</span>
@@ -89,12 +92,14 @@ export function FounderSection() {
               href={CONTACT.founderInstagram || "https://www.instagram.com/abapatillondhe?igsh=ZTQ2dGo4bXRqZ202"}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 relative flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-chai-orange/30 bg-chai-charcoal/80 backdrop-blur-sm w-full max-w-md hover:border-chai-orange/70 hover:shadow-[0_0_30px_rgba(244,123,0,0.3)] hover:scale-[1.02] transition-all duration-300 group cursor-pointer"
+              className="mt-8 relative flex items-center gap-4 p-4 sm:p-5 rounded-2xl border border-chai-orange/30 bg-chai-charcoal/85 md:bg-chai-charcoal/80 md:backdrop-blur-sm w-full max-w-md hover:border-chai-orange/70 hover:shadow-[0_0_30px_rgba(244,123,0,0.3)] hover:scale-[1.02] transition-[border-color,box-shadow,transform] duration-300 group cursor-pointer"
             >
               <div className="relative shrink-0 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full p-1 bg-gradient-to-br from-chai-orange via-chai-gold to-chai-orange/40 shadow-[0_0_25px_rgba(244,123,0,0.35)] group-hover:scale-105 transition-transform duration-300">
                 <img
                   src="/assets/founder.jpeg"
                   alt="Aba Patil Londhe - Founder, Chaiway Café"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full rounded-full object-cover object-center bg-chai-black"
                 />
                 <div className="absolute -bottom-1 -right-1 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 flex items-center justify-center text-white shadow-md group-hover:scale-110 transition-transform">
@@ -116,10 +121,10 @@ export function FounderSection() {
 
           {/* Growth Timeline — Animated Roadmap */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            initial={isMobile ? { opacity: 0, y: 16 } : { opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isMobile ? 0.4 : 0.65, ease: [0.22, 1, 0.36, 1] }}
           >
             <h3 className="font-display text-xl font-bold text-chai-cream mb-8 text-center">Growth Timeline</h3>
             <div className="relative space-y-0">
@@ -128,7 +133,7 @@ export function FounderSection() {
                 initial={{ scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.6, ease: "easeOut", delay: 0.2 }}
+                transition={{ duration: isMobile ? 0.8 : 1.4, ease: "easeOut", delay: 0.1 }}
                 style={{ originY: 0 }}
                 className="absolute left-5 top-2 bottom-2 w-0.5 bg-gradient-to-b from-chai-orange via-chai-gold/60 to-chai-orange/10"
               />
@@ -138,19 +143,23 @@ export function FounderSection() {
 
                   {/* Animated dot */}
                   <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
+                    initial={{ scale: 0.5, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.3 + i * 0.12, duration: 0.4, ease: "backOut" }}
+                    transition={{
+                      delay: isMobile ? i * 0.04 : 0.2 + i * 0.1,
+                      duration: 0.32,
+                      ease: "backOut",
+                    }}
                     className="relative z-10 shrink-0"
                   >
-                    {/* Pulse ring on highlighted nodes */}
-                    {ev.highlight && (
+                    {/* Pulse ring on highlighted nodes (desktop only to keep mobile scrolling silky) */}
+                    {ev.highlight && !isMobile && (
                       <motion.div
                         initial={{ scale: 0.8, opacity: 0 }}
-                        whileInView={{ scale: [1, 1.6, 1], opacity: [0.6, 0, 0.6] }}
+                        whileInView={{ scale: [1, 1.55, 1], opacity: [0.55, 0, 0.55] }}
                         viewport={{ once: true }}
-                        transition={{ delay: 0.5 + i * 0.12, duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                        transition={{ delay: 0.4 + i * 0.1, duration: 2, repeat: Infinity, ease: "easeInOut" }}
                         className="absolute inset-0 rounded-full bg-chai-orange/30"
                       />
                     )}
@@ -167,10 +176,14 @@ export function FounderSection() {
 
                   {/* Card slides in */}
                   <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={isMobile ? { opacity: 0, y: 10 } : { opacity: 0, x: 18 }}
+                    whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.35 + i * 0.12, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{
+                      delay: isMobile ? i * 0.04 : 0.25 + i * 0.1,
+                      duration: isMobile ? 0.32 : 0.45,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className="pt-2"
                   >
                     <span className={`text-xs font-bold uppercase tracking-wider ${ev.highlight ? "text-chai-orange" : "text-chai-gold"}`}>
@@ -186,10 +199,10 @@ export function FounderSection() {
 
         {/* Brand Values */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
           <span className="chip mb-4 inline-flex">Brand Values</span>
@@ -202,11 +215,11 @@ export function FounderSection() {
           {values.map((v, i) => (
             <motion.div
               key={v.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.09 }}
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
+              transition={{ delay: isMobile ? i * 0.04 : i * 0.08, duration: 0.4 }}
+              whileHover={isMobile ? undefined : { y: -5, transition: { duration: 0.2 } }}
               className={`relative rounded-3xl border ${v.border} bg-gradient-to-b ${v.color} p-6 text-center overflow-hidden cursor-default`}
             >
               <div className={`inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-chai-charcoal/80 ${v.iconColor} mb-4 mx-auto`}>

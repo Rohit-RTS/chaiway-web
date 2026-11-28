@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { motion, useSpring } from "framer-motion";
 import { Link } from "@tanstack/react-router";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export function AnimatedButton({
   children,
@@ -16,14 +17,15 @@ export function AnimatedButton({
 }) {
   const buttonRef = useRef(null);
   const [ripples, setRipples] = useState([]);
+  const isMobile = useIsMobile();
 
-  // Magnetic Hover Physics
+  // Magnetic Hover Physics (desktop/laptop only)
   const springConfig = { stiffness: 180, damping: 14 };
   const x = useSpring(0, springConfig);
   const y = useSpring(0, springConfig);
 
   const handleMouseMove = (e) => {
-    if (!buttonRef.current) return;
+    if (isMobile || !buttonRef.current) return;
     const rect = buttonRef.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -34,6 +36,7 @@ export function AnimatedButton({
   };
 
   const handleMouseLeave = () => {
+    if (isMobile) return;
     x.set(0);
     y.set(0);
   };
@@ -53,8 +56,8 @@ export function AnimatedButton({
     if (onClick) onClick(e);
   };
 
-  let baseStyles =
-    "relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-bold text-sm transition-all duration-300 group cursor-pointer select-none";
+  const baseStyles =
+    "relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-bold text-sm transition-[transform,box-shadow,background-color,border-color] duration-250 group cursor-pointer select-none";
   let variantStyles = "";
 
   if (variant === "primary") {
@@ -62,7 +65,7 @@ export function AnimatedButton({
       "bg-gradient-to-r from-chai-orange via-[#ff9800] to-chai-gold text-[#1a0e00] px-6 py-3.5 shadow-[0_10px_30px_-6px_rgba(244,123,0,0.6)] hover:shadow-[0_18px_45px_-4px_rgba(244,123,0,0.9)] hover:-translate-y-0.5 border border-chai-gold/40";
   } else if (variant === "secondary") {
     variantStyles =
-      "border border-chai-orange/40 bg-chai-black/60 backdrop-blur-md px-6 py-3.5 text-chai-cream hover:bg-chai-orange/15 hover:border-chai-orange hover:shadow-[0_10px_30px_-8px_rgba(244,123,0,0.3)] hover:-translate-y-0.5";
+      "border border-chai-orange/40 bg-chai-black/75 md:backdrop-blur-md px-6 py-3.5 text-chai-cream hover:bg-chai-orange/15 hover:border-chai-orange hover:shadow-[0_10px_30px_-8px_rgba(244,123,0,0.3)] hover:-translate-y-0.5";
   } else if (variant === "ghost") {
     variantStyles =
       "px-4 py-3.5 text-chai-lime hover:text-chai-gold hover:bg-chai-orange/10";
@@ -94,24 +97,14 @@ export function AnimatedButton({
     </>
   );
 
-  const motionProps = {
-    ref: buttonRef,
-    style: { x, y },
-    onMouseMove: handleMouseMove,
-    onMouseLeave: handleMouseLeave,
-    onClick: handleClick,
-    whileTap: { scale: 0.96 },
-    className: `${baseStyles} ${variantStyles} ${className}`,
-  };
+  const springStyle = isMobile ? undefined : { x, y };
 
-  // For internal TanStack Router links, render Link wrapping a motion button is complex.
-  // Instead use motion.div + Link approach:
   if (to) {
     return (
       <Link to={to}>
         <motion.span
           ref={buttonRef}
-          style={{ x, y, display: "inline-flex" }}
+          style={{ ...springStyle, display: "inline-flex" }}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           onClick={handleClick}
@@ -129,7 +122,7 @@ export function AnimatedButton({
       <a href={href} target={target} rel={rel}>
         <motion.span
           ref={buttonRef}
-          style={{ x, y, display: "inline-flex" }}
+          style={{ ...springStyle, display: "inline-flex" }}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           onClick={handleClick}
@@ -145,12 +138,13 @@ export function AnimatedButton({
   return (
     <motion.button
       ref={buttonRef}
-      style={{ x, y }}
+      style={springStyle}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={handleClick}
       whileTap={{ scale: 0.96 }}
       className={`${baseStyles} ${variantStyles} ${className}`}
+      {...props}
     >
       {innerContent}
     </motion.button>

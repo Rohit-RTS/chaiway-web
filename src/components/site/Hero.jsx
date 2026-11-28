@@ -5,6 +5,7 @@ import { FloatingLogo } from "./FloatingLogo";
 import { AnimatedButton } from "./AnimatedButton";
 import { ScrollIndicator } from "./ScrollIndicator";
 import { buildWhatsAppLink } from "@/lib/contact";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const chips = [
   "No Royalty",
@@ -15,27 +16,53 @@ const chips = [
   "Low Investment",
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.04,
-    },
-  },
-};
-
-const itemVariants = {
+const desktopContainerVariants = {
   hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.03,
+    },
+  },
+};
+
+const mobileContainerVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      staggerChildren: 0.045,
+      delayChildren: 0,
+    },
+  },
+};
+
+const desktopItemVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const mobileItemVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 export function Hero() {
+  const isMobile = useIsMobile();
+  const containerVariants = isMobile ? mobileContainerVariants : desktopContainerVariants;
+  const itemVariants = isMobile ? mobileItemVariants : desktopItemVariants;
+
   return (
     <section className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 min-h-[90vh] flex flex-col justify-center">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 w-full relative z-10">
@@ -119,7 +146,7 @@ export function Hero() {
               {chips.map((c) => (
                 <span
                   key={c}
-                  className="chip text-xs hover:border-chai-orange/60 hover:bg-chai-orange/15 transition-all duration-300 cursor-default"
+                  className="chip text-xs hover:border-chai-orange/60 hover:bg-chai-orange/15 transition-colors duration-300 cursor-default"
                 >
                   {c}
                 </span>
@@ -136,9 +163,13 @@ export function Hero() {
 
           {/* Right Side Centerpiece Logo Animation */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: isMobile ? 0.96 : 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{
+              duration: isMobile ? 0.45 : 0.75,
+              delay: isMobile ? 0.05 : 0.15,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="w-full"
           >
             <FloatingLogo />

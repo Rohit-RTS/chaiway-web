@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const testimonials = [
   {
@@ -72,6 +73,7 @@ function StarRating({ count }) {
 
 export function Testimonials() {
   const [active, setActive] = useState(0);
+  const isMobile = useIsMobile();
 
   const prev = () => setActive((a) => (a === 0 ? testimonials.length - 1 : a - 1));
   const next = () => setActive((a) => (a === testimonials.length - 1 ? 0 : a + 1));
@@ -80,18 +82,24 @@ export function Testimonials() {
 
   return (
     <section className="py-16 sm:py-20 relative overflow-hidden">
-      {/* Background accent */}
+      {/* Background accent (radial gradient, zero CSS blur filter) */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-chai-orange/6 blur-3xl" />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(244,123,0,0.08) 0%, transparent 65%)",
+          }}
+        />
       </div>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6 relative z-10">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: isMobile ? 0.35 : 0.55 }}
           className="text-center mb-10"
         >
           <span className="chip mb-4 inline-flex">
@@ -112,11 +120,11 @@ export function Testimonials() {
           <AnimatePresence mode="wait">
             <motion.div
               key={active}
-              initial={{ opacity: 0, x: 40 }}
+              initial={{ opacity: 0, x: isMobile ? 20 : 36 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="relative rounded-3xl border border-chai-orange/20 bg-chai-charcoal/70 p-8 sm:p-12 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
+              exit={{ opacity: 0, x: isMobile ? -20 : -36 }}
+              transition={{ duration: isMobile ? 0.25 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="relative rounded-3xl border border-chai-orange/20 bg-chai-charcoal/85 md:bg-chai-charcoal/70 p-8 sm:p-12 md:backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
             >
               {/* Quote icon */}
               <Quote className="absolute top-6 right-8 h-12 w-12 text-chai-orange/10" />
@@ -153,11 +161,13 @@ export function Testimonials() {
           <div className="flex items-center justify-between mt-8">
             {/* Dots */}
             <div className="flex gap-2">
-              {testimonials.map((_, i) => (
+              {testimonials.map((item, i) => (
                 <button
-                  key={i}
+                  key={item.name}
+                  type="button"
+                  aria-label={`Show testimonial from ${item.name}`}
                   onClick={() => setActive(i)}
-                  className={`rounded-full transition-all duration-300 ${
+                  className={`rounded-full transition-[width,background-color] duration-300 ${
                     i === active
                       ? "w-6 h-2.5 bg-chai-orange"
                       : "w-2.5 h-2.5 bg-chai-orange/30 hover:bg-chai-orange/60"
@@ -169,14 +179,18 @@ export function Testimonials() {
             {/* Arrows */}
             <div className="flex gap-2">
               <button
+                type="button"
+                aria-label="Previous testimonial"
                 onClick={prev}
-                className="w-10 h-10 rounded-full border border-chai-orange/30 flex items-center justify-center text-chai-cream hover:bg-chai-orange/10 hover:border-chai-orange/60 transition-all duration-200"
+                className="w-10 h-10 rounded-full border border-chai-orange/30 flex items-center justify-center text-chai-cream hover:bg-chai-orange/10 hover:border-chai-orange/60 transition-colors duration-200"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
+                type="button"
+                aria-label="Next testimonial"
                 onClick={next}
-                className="w-10 h-10 rounded-full border border-chai-orange/30 flex items-center justify-center text-chai-cream hover:bg-chai-orange/10 hover:border-chai-orange/60 transition-all duration-200"
+                className="w-10 h-10 rounded-full border border-chai-orange/30 flex items-center justify-center text-chai-cream hover:bg-chai-orange/10 hover:border-chai-orange/60 transition-colors duration-200"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

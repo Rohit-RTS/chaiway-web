@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MessageCircle, TrendingUp, Shield, Zap } from "lucide-react";
 import { buildWhatsAppLink } from "@/lib/contact";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const badges = [
   { icon: Shield, label: "0% Royalty" },
@@ -11,6 +12,8 @@ const badges = [
 ];
 
 export function FranchiseHero() {
+  const isMobile = useIsMobile();
+
   return (
     <section className="relative min-h-[85vh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden text-center">
       {/* Background layers */}
@@ -27,9 +30,9 @@ export function FranchiseHero() {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 w-full flex flex-col items-center">
         {/* Badge row */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: isMobile ? 0.3 : 0.5 }}
           className="flex flex-wrap justify-center gap-3 mb-8"
         >
           {badges.map((b) => (
@@ -42,9 +45,9 @@ export function FranchiseHero() {
 
         {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: isMobile ? 12 : 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: isMobile ? 0.38 : 0.6, delay: isMobile ? 0.04 : 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-3xl sm:text-5xl lg:text-7xl font-extrabold leading-[1.05] text-chai-cream tracking-tight"
         >
           Own a{" "}
@@ -55,9 +58,9 @@ export function FranchiseHero() {
 
         {/* Subtitle */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: isMobile ? 10 : 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: isMobile ? 0.35 : 0.55, delay: isMobile ? 0.08 : 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 text-base sm:text-xl text-chai-muted max-w-2xl leading-relaxed mx-auto"
         >
           India's fastest-growing tea café franchise. Low investment, zero royalty, complete operational support — and a menu the masses love every day.
@@ -65,14 +68,14 @@ export function FranchiseHero() {
 
         {/* Action Buttons Centered */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: isMobile ? 0.32 : 0.5, delay: isMobile ? 0.12 : 0.24 }}
           className="mt-10 flex flex-wrap justify-center gap-4"
         >
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-chai-orange to-chai-gold px-8 py-4 text-base font-bold text-[#1a0e00] shadow-[0_12px_36px_-6px_rgba(244,123,0,0.65)] hover:shadow-[0_18px_48px_-6px_rgba(244,123,0,0.9)] hover:-translate-y-0.5 transition-all duration-300"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-chai-orange to-chai-gold px-8 py-4 text-base font-bold text-[#1a0e00] shadow-[0_12px_36px_-6px_rgba(244,123,0,0.65)] hover:shadow-[0_18px_48px_-6px_rgba(244,123,0,0.9)] hover:-translate-y-0.5 transition-[transform,box-shadow] duration-300"
           >
             Apply Now <ArrowRight className="h-5 w-5" />
           </Link>
@@ -80,7 +83,7 @@ export function FranchiseHero() {
             href={buildWhatsAppLink("Hi, I want to know about Chaiway franchise opportunity.")}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-chai-orange/40 px-8 py-4 text-base font-semibold text-chai-cream hover:bg-chai-orange/12 hover:border-chai-orange/70 transition-all duration-300"
+            className="inline-flex items-center gap-2 rounded-full border border-chai-orange/40 px-8 py-4 text-base font-semibold text-chai-cream hover:bg-chai-orange/12 hover:border-chai-orange/70 transition-[background-color,border-color] duration-300"
           >
             <MessageCircle className="h-5 w-5 text-chai-lime" /> WhatsApp Us
           </a>
@@ -88,10 +91,10 @@ export function FranchiseHero() {
 
         {/* Stats Row Centered */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-          className="mt-8 grid grid-cols-3 gap-3 sm:gap-6 sm:gap-10 max-w-xs sm:max-w-md mx-auto"
+          transition={{ duration: isMobile ? 0.32 : 0.5, delay: isMobile ? 0.16 : 0.32 }}
+          className="mt-8 grid grid-cols-3 gap-3 sm:gap-10 max-w-xs sm:max-w-md mx-auto"
         >
           {[
             { val: "₹5.5L", label: "Starting Investment" },

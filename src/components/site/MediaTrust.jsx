@@ -43,7 +43,7 @@ function MediaTrust() {
             <p className="mt-5 text-[11px] text-chai-muted/70 italic">Certificates and legal documents are verified before publication. Click card to visit Instagram profile.</p>
           </div>
           <div className="rounded-2xl overflow-hidden border border-chai-orange/30 group-hover:border-chai-orange/60 transition-colors">
-            <img src={businessCardUrl} alt="Chaiway founder business card" className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
+            <img src={businessCardUrl} alt="Chaiway founder business card" loading="lazy" decoding="async" className="h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
           </div>
         </motion.a>
       </div>

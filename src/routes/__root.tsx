@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, Link, createRootRouteWithContext, useRouter, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
@@ -54,6 +54,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "keywords", content: "Chaiway franchise, tea cafe franchise India, chai franchise, low investment cafe franchise, no royalty franchise, tea business opportunity, cafe franchise Maharashtra, chai cafe franchise under 10 lakh, affordable cafe franchise, food franchise India, kullad chai franchise, cafe business in India" },
       { name: "author", content: "Foodlok Foods & Beverages Pvt. Ltd." },
       { name: "publisher", content: "Foodlok Foods & Beverages Pvt. Ltd." },
+      { name: "application-name", content: "Chaiway Café" },
+      { name: "geo.region", content: "IN-MH" },
+      { name: "geo.placename", content: "Nanded, Maharashtra, India" },
       { property: "og:site_name", content: "Chaiway Café Franchise" },
       { property: "og:title", content: "Chaiway Café Franchise | Low Investment Tea Café Business in India" },
       { property: "og:description", content: "Start your own Chaiway Café franchise with low investment, zero royalty charges, POS-enabled operations, recipe training support, and a mass-market tea café menu." },
@@ -77,8 +80,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&family=Caveat:wght@700&display=swap" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "apple-touch-icon", href: "/assets/logo.jpeg" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "canonical", href: "https://www.chaiwaychai.com/" },
     ],
     scripts: [
       {
@@ -101,6 +104,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               image: "https://www.chaiwaychai.com/assets/logo.jpeg",
               email: "info@chaiwaychai.com",
               telephone: "+919673836999",
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+919673836999",
+                contactType: "sales",
+                areaServed: "IN",
+                availableLanguage: ["en", "hi", "mr"],
+              },
               founder: { "@type": "Person", name: "Aba Patil Londhe" },
               foundingDate: "2018",
               foundingLocation: {
@@ -124,6 +134,41 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               ],
             },
             {
+              "@type": "CafeOrCoffeeShop",
+              "@id": "https://www.chaiwaychai.com/#localbusiness",
+              name: "Chaiway Café",
+              url: "https://www.chaiwaychai.com",
+              image: "https://www.chaiwaychai.com/assets/logo.jpeg",
+              telephone: "+919673836999",
+              email: "info@chaiwaychai.com",
+              priceRange: "₹12 - ₹299",
+              servesCuisine: ["Indian", "Tea", "Cafe", "Vegetarian", "Fast Food"],
+              hasMenu: "https://www.chaiwaychai.com/menu",
+              parentOrganization: { "@id": "https://www.chaiwaychai.com/#organization" },
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Ashok Nagar Rd, opposite SBI Bank, beside Union Bank, Ashok Nagar, Vishnu Nagar",
+                addressLocality: "Nanded",
+                addressRegion: "Maharashtra",
+                postalCode: "431605",
+                addressCountry: "IN",
+              },
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                  opens: "09:00",
+                  closes: "19:00",
+                },
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Saturday"],
+                  opens: "10:00",
+                  closes: "17:00",
+                },
+              ],
+            },
+            {
               "@type": "WebSite",
               "@id": "https://www.chaiwaychai.com/#website",
               url: "https://www.chaiwaychai.com",
@@ -144,7 +189,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en-IN" className="dark scroll-smooth">
       <head><HeadContent /></head>
       <body className="bg-[#080604] text-[#fff7e8] font-sans antialiased overflow-x-hidden selection:bg-chai-orange selection:text-chai-black">
         {children}
@@ -169,15 +214,15 @@ function ScrollToTop() {
   return null;
 }
 
-// Optimized high-performance page transition wrapper (no CPU-thrashing blur filter)
+// Optimized high-performance page transition wrapper (GPU-composited opacity + subtle translate, no full-page scale/blur thrashing)
 const pageVariants = {
-  initial: { opacity: 0, y: 8, scale: 0.995 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-  exit: { opacity: 0, y: -6, scale: 0.995 },
+  initial: { opacity: 0, y: 6 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -4 },
 };
 
 const pageTransition = {
-  duration: 0.25,
+  duration: 0.2,
   ease: [0.22, 1, 0.36, 1] as const,
 };
 
@@ -192,7 +237,6 @@ function AnimatedOutlet() {
         animate="animate"
         exit="exit"
         transition={pageTransition}
-        style={{ willChange: "opacity, transform" }}
       >
         <Outlet />
       </motion.div>
@@ -203,20 +247,21 @@ function AnimatedOutlet() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
-    <QueryClientProvider client={queryClient}>
-      <Preloader />
-      <RouteLoadingBar />
-      <ScrollToTop />
-      {/* Global animated ambient background — fixed, behind everything */}
-      <AnimatedBackground />
-      <Header />
-      <main className="pb-16 sm:pb-0 relative z-10 min-h-screen">
-        <AnimatedOutlet />
-      </main>
-      <Footer />
-      <WhatsAppFloat />
-      <Toaster />
-    </QueryClientProvider>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        <Preloader />
+        <RouteLoadingBar />
+        <ScrollToTop />
+        {/* Global animated ambient background — fixed, behind everything */}
+        <AnimatedBackground />
+        <Header />
+        <main className="pb-16 sm:pb-0 relative z-10 min-h-screen">
+          <AnimatedOutlet />
+        </main>
+        <Footer />
+        <WhatsAppFloat />
+        <Toaster />
+      </QueryClientProvider>
+    </MotionConfig>
   );
 }
-

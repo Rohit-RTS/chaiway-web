@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { journey } from "@/data/franchise";
 import { SectionHeading } from "./SectionHeading";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const stepIcons = [
   MessageSquareText,
@@ -25,14 +26,15 @@ const stepIcons = [
 
 function Timeline() {
   const containerRef = useRef(null);
+  const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start 65%", "end 75%"],
   });
 
   const scaleY = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 25,
+    stiffness: isMobile ? 140 : 90,
+    damping: isMobile ? 28 : 25,
     restDelta: 0.001,
   });
 
@@ -79,16 +81,16 @@ function Timeline() {
                     }`}
                   >
                     <motion.div
-                      initial={{ opacity: 0, y: 24 }}
+                      initial={{ opacity: 0, y: isMobile ? 16 : 24 }}
                       whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-40px" }}
+                      viewport={{ once: true, margin: "-30px" }}
                       transition={{
-                        duration: 0.5,
+                        duration: isMobile ? 0.35 : 0.5,
                         ease: [0.22, 1, 0.36, 1],
-                        delay: 0.05 * i,
+                        delay: isMobile ? 0.02 * i : 0.05 * i,
                       }}
-                      whileHover={{ translateY: -4 }}
-                      className="w-full max-w-lg rounded-2xl sm:rounded-3xl border border-chai-orange/25 bg-chai-charcoal/80 p-5 sm:p-7 shadow-xl backdrop-blur-md transition-all duration-300 hover:border-chai-orange/60 hover:shadow-[0_15px_35px_rgba(244,123,0,0.2)] flex flex-col text-left group"
+                      whileHover={isMobile ? undefined : { translateY: -4 }}
+                      className="w-full max-w-lg rounded-2xl sm:rounded-3xl border border-chai-orange/25 bg-chai-charcoal/88 md:bg-chai-charcoal/80 p-5 sm:p-7 shadow-xl md:backdrop-blur-md transition-[border-color,box-shadow,transform] duration-300 hover:border-chai-orange/60 hover:shadow-[0_15px_35px_rgba(244,123,0,0.2)] flex flex-col text-left group"
                     >
                       <div
                         className={`flex items-center gap-3 mb-3 ${
@@ -121,14 +123,14 @@ function Timeline() {
 
                   {/* Animated Milestone Badge / Icon Circle */}
                   <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
+                    initial={{ scale: isMobile ? 0.85 : 0, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true, margin: "-40px" }}
+                    viewport={{ once: true, margin: "-30px" }}
                     transition={{
                       type: "spring",
-                      stiffness: 220,
-                      damping: 14,
-                      delay: 0.05 * i + 0.1,
+                      stiffness: 240,
+                      damping: 18,
+                      delay: isMobile ? 0.02 * i : 0.05 * i + 0.08,
                     }}
                     className="absolute left-6 sm:left-8 top-6 -translate-x-1/2 lg:left-1/2 lg:top-1/2 lg:-translate-y-1/2 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-br from-chai-orange via-orange-500 to-chai-gold text-[#1a0e00] font-black text-sm sm:text-base ring-4 ring-chai-black shadow-[0_0_20px_rgba(244,123,0,0.7)] z-10"
                   >

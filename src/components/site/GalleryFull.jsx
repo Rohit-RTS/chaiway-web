@@ -25,15 +25,18 @@ export function GalleryFull() {
           {galleryItems.map((item, i) => (
             <motion.div
               key={item.src}
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.05, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: (i % 4) * 0.04, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setLightbox(item)}
               className="relative aspect-square overflow-hidden rounded-2xl border border-chai-orange/15 cursor-pointer group"
             >
               <img
                 src={item.src}
                 alt={item.alt}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
               {/* Overlay */}
@@ -60,7 +63,7 @@ export function GalleryFull() {
           </p>
           <Link
             to="/franchise"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-chai-orange to-chai-gold px-8 py-4 text-sm font-bold text-[#1a0e00] shadow-[0_10px_30px_-6px_rgba(244,123,0,0.6)] hover:shadow-[0_16px_40px_-6px_rgba(244,123,0,0.9)] hover:-translate-y-0.5 transition-all duration-300"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-chai-orange to-chai-gold px-8 py-4 text-sm font-bold text-[#1a0e00] shadow-[0_10px_30px_-6px_rgba(244,123,0,0.6)] hover:shadow-[0_16px_40px_-6px_rgba(244,123,0,0.9)] hover:-translate-y-0.5 transition-[transform,box-shadow] duration-300"
           >
             Explore Franchise Plans <ArrowRight className="h-4 w-4" />
           </Link>
@@ -74,14 +77,15 @@ export function GalleryFull() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-chai-black/95 backdrop-blur-md p-4"
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-chai-black/95 md:backdrop-blur-md p-4"
             onClick={() => setLightbox(null)}
           >
             <motion.div
-              initial={{ scale: 0.88, opacity: 0 }}
+              initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.88, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 320, damping: 26 }}
               className="relative max-w-3xl w-full"
               onClick={(e) => e.stopPropagation()}
             >
@@ -91,12 +95,14 @@ export function GalleryFull() {
                 className="w-full max-h-[85vh] object-contain rounded-3xl border border-chai-orange/25 shadow-[0_30px_80px_rgba(0,0,0,0.7)]"
               />
               <button
+                type="button"
+                aria-label="Close image preview"
                 onClick={() => setLightbox(null)}
                 className="absolute top-4 right-4 w-10 h-10 rounded-full bg-chai-black/80 border border-chai-orange/30 flex items-center justify-center text-chai-cream hover:bg-chai-orange/20 transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
-              <div className="absolute bottom-4 left-4 bg-chai-black/80 backdrop-blur-md p-3 rounded-xl border border-chai-orange/20">
+              <div className="absolute bottom-4 left-4 bg-chai-black/85 md:backdrop-blur-md p-3 rounded-xl border border-chai-orange/20">
                 <p className="text-xs text-chai-gold uppercase tracking-wider">{lightbox.category}</p>
                 <p className="text-sm font-bold text-chai-cream">{lightbox.label}</p>
               </div>

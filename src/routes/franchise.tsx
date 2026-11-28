@@ -10,6 +10,7 @@ import { FranchiseEligibility } from "@/components/site/FranchiseEligibility";
 import { FAQ } from "@/components/site/FAQ";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { CTASection } from "@/components/site/CTASection";
+import { faqs } from "@/data/franchise";
 
 export const Route = createFileRoute("/franchise")({
   head: () => ({
@@ -21,9 +22,15 @@ export const Route = createFileRoute("/franchise")({
       { property: "og:description", content: "Low investment, zero royalty, complete setup & training support. Start your Chaiway Café in 30-60 days." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.chaiwaychai.com/franchise" },
+      { property: "og:image", content: "https://www.chaiwaychai.com/assets/logo.jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Chaiway Franchise Models & Investment Plans" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Chaiway Franchise Models & Investment Plans" },
-      { name: "twitter:description", content: "Low investment, zero royalty, complete setup & training support." },
+      { name: "twitter:description", content: "Low investment, zero royalty, complete setup & training support. Start your Chaiway Café in 30-60 days." },
+      { name: "twitter:image", content: "https://www.chaiwaychai.com/assets/logo.jpeg" },
+      { name: "twitter:image:alt", content: "Chaiway Franchise Models & Investment Plans" },
     ],
     links: [
       { rel: "canonical", href: "https://www.chaiwaychai.com/franchise" },
@@ -33,23 +40,24 @@ export const Route = createFileRoute("/franchise")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
+          "@graph": [
             {
-              "@type": "Question",
-              name: "What is the investment required for a Chaiway franchise?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Investment starts from ₹5.5 lakh for the Kiosk format, ₹7.5 lakh for Pro format, and up to ₹9.5 lakh for the Dine format.",
-              },
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: f.a,
+                },
+              })),
             },
             {
-              "@type": "Question",
-              name: "Does Chaiway charge royalty?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "No. Chaiway operates on a 0% royalty franchise model.",
-              },
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.chaiwaychai.com/" },
+                { "@type": "ListItem", position: 2, name: "Franchise", item: "https://www.chaiwaychai.com/franchise" },
+              ],
             },
           ],
         }),

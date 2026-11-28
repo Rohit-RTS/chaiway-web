@@ -1,18 +1,20 @@
 /* TechDashboard — SaaS mockup */
 :root { --td-ease: cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* Mockup container floats subtly */
+/* Scoped mockup container subtle float (desktop/laptop only for lag-free mobile scroll) */
 @keyframes td-float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
 }
-[class*="rounded-3xl"][class*="border"][class*="bg-chai-black"],
-[class*="rounded-3xl"][class*="border"][class*="bg-chai-charcoal"] {
-  animation: td-float 8s ease-in-out infinite;
+
+@media (min-width: 768px) {
+  .td-mockup-float {
+    animation: td-float 8s ease-in-out infinite;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  [class*="rounded-3xl"][class*="border"][class*="bg-chai-black"],
-  [class*="rounded-3xl"][class*="border"][class*="bg-chai-charcoal"] {
+  .td-mockup-float {
     animation: none;
   }
 }
@@ -21,8 +23,10 @@
 [class*="rounded-xl"][class*="bg-chai"] {
   transition: transform 0.25s var(--td-ease), background-color 0.25s ease;
 }
-[class*="rounded-xl"][class*="bg-chai"]:hover {
-  transform: translateX(3px);
+@media (min-width: 768px) {
+  [class*="rounded-xl"][class*="bg-chai"]:hover {
+    transform: translateX(3px);
+  }
 }
 
 /* Numbers */

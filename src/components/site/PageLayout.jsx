@@ -24,8 +24,14 @@ export function PageHero({ title, subtitle, badge }) {
         }}
       />
 
-      {/* Central Glow */}
-      <div className="absolute top-8 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-chai-orange/12 blur-3xl pointer-events-none" />
+      {/* Central Glow (radial gradient, zero CSS blur filter) */}
+      <div
+        className="absolute top-8 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(244,123,0,0.16) 0%, transparent 70%)",
+        }}
+      />
 
       {/* Top gradient line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-chai-orange/50 to-transparent" />
@@ -35,7 +41,7 @@ export function PageHero({ title, subtitle, badge }) {
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="chip mb-5 inline-flex"
           >
             {badge}
@@ -43,9 +49,9 @@ export function PageHero({ title, subtitle, badge }) {
         )}
 
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-chai-cream tracking-tight font-display"
         >
           {title}
@@ -53,9 +59,9 @@ export function PageHero({ title, subtitle, badge }) {
 
         {subtitle && (
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 text-base sm:text-lg text-chai-muted max-w-2xl mx-auto leading-relaxed"
           >
             {subtitle}
@@ -80,15 +86,14 @@ export function PageLayout({ children, title }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
+      exit={{ opacity: 0, y: -6 }}
       transition={{
-        duration: 0.35,
+        duration: 0.25,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="w-full min-h-screen relative"
-      style={{ willChange: "opacity, transform" }}
     >
       {children}
     </motion.div>

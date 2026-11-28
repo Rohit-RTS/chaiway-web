@@ -20,6 +20,8 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Chaiway Café — India's Affordable Tea Café Franchise" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Chaiway Café Franchise — Chai Bolti Hai" },
+      { name: "twitter:description", content: "India's affordable tea café franchise. Low investment (starts ₹5.5L), 0% royalty, full support." },
       { name: "twitter:image", content: "https://www.chaiwaychai.com/assets/logo.jpeg" },
       { name: "twitter:image:alt", content: "Chaiway Café — India's Affordable Tea Café Franchise" },
     ],

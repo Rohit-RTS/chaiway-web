@@ -21,6 +21,8 @@ export const Route = createFileRoute("/about")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Chaiway Café — Our Story, Vision & Mission" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "About Chaiway Café — Story, Vision & Mission" },
+      { name: "twitter:description", content: "Founded in 2018 with a vision of 200+ outlets across India. Bringing modern chai culture to the masses." },
       { name: "twitter:image", content: "https://www.chaiwaychai.com/assets/logo.jpeg" },
       { name: "twitter:image:alt", content: "Chaiway Café — Our Story, Vision & Mission" },
     ],

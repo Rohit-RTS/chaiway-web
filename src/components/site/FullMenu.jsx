@@ -78,7 +78,7 @@ export function FullMenu() {
             placeholder="Search menu items..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-full border border-chai-orange/25 bg-chai-charcoal/60 pl-11 pr-5 py-3 text-sm text-chai-cream placeholder:text-chai-muted focus:outline-none focus:border-chai-orange/60 focus:ring-1 focus:ring-chai-orange/30 backdrop-blur-sm transition-all"
+            className="w-full rounded-full border border-chai-orange/25 bg-chai-charcoal/85 md:bg-chai-charcoal/60 pl-11 pr-5 py-3 text-sm text-chai-cream placeholder:text-chai-muted focus:outline-none focus:border-chai-orange/60 focus:ring-1 focus:ring-chai-orange/30 md:backdrop-blur-sm transition-colors"
           />
           {search && (
             <button

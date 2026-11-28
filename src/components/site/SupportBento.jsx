@@ -4,8 +4,11 @@ import { supportItems } from "@/data/franchise";
 const interiorUrl = "/assets/interior.jpeg";
 const storefrontUrl = "/assets/storefront.jpeg";
 import { SectionHeading } from "./SectionHeading";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 function SupportBento() {
+  const isMobile = useIsMobile();
+
   return (
     <section className="py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -20,15 +23,18 @@ function SupportBento() {
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
           {/* Large image card 1 – Café Setup */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isMobile ? 0.35 : 0.5 }}
             className="relative rounded-3xl overflow-hidden border border-chai-orange/30 group min-h-[240px]"
           >
             <img
               src={interiorUrl}
               alt="Café setup"
-              className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition duration-700"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-chai-black via-chai-black/60 to-transparent" />
             <div className="absolute bottom-0 p-5">
@@ -40,16 +46,18 @@ function SupportBento() {
 
           {/* Image card 2 – Marketing */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isMobile ? 0.35 : 0.5, delay: isMobile ? 0.04 : 0.08 }}
             className="relative rounded-3xl overflow-hidden border border-chai-lime/30 group min-h-[240px]"
           >
             <img
               src={storefrontUrl}
               alt="Marketing & launch"
-              className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition duration-700"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-chai-black via-chai-black/70 to-transparent" />
             <div className="absolute inset-0 flex items-end p-5">
@@ -64,7 +72,7 @@ function SupportBento() {
         {/* Compact chip cards grid */}
         <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2">
           {supportItems.map((s, i) => (
-            <BentoCard key={s} title={s} delay={i * 0.03} />
+            <BentoCard key={s} title={s} delay={isMobile ? (i % 4) * 0.02 : i * 0.03} />
           ))}
         </div>
       </div>
@@ -78,8 +86,8 @@ function BentoCard({ title, delay }) {
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay }}
-      className="rounded-xl border border-chai-orange/15 bg-chai-charcoal/60 px-3 py-2 flex items-center gap-2 hover:border-chai-orange/50 hover:bg-chai-orange/5 transition"
+      transition={{ delay, duration: 0.3 }}
+      className="rounded-xl border border-chai-orange/15 bg-chai-charcoal/60 px-3 py-2 flex items-center gap-2 hover:border-chai-orange/50 hover:bg-chai-orange/5 transition-[border-color,background-color] duration-200"
     >
       <span className="shrink-0 inline-block h-1.5 w-1.5 rounded-full bg-chai-orange" />
       <p className="text-xs font-medium text-chai-cream leading-tight">{title}</p>

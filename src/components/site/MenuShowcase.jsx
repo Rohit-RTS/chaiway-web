@@ -25,7 +25,7 @@ function MenuShowcase({ full = false }) {
     transition={{ delay: i * 0.08 }}
     className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-chai-orange/20 group"
   >
-                <img src={imgUrl} alt={`Chaiway menu ${i + 1}`} className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition duration-700" />
+                <img src={imgUrl} alt={`Chaiway menu ${i + 1}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition duration-700" />
               </motion.div>)}
           </div>}
 

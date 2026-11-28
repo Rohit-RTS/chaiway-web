@@ -35,6 +35,8 @@ function Footer() {
               <img
                 src={logoUrl}
                 alt="Chaiway Café"
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-10 sm:h-11 sm:w-11 rounded-full ring-2 ring-chai-orange/50 object-cover shrink-0"
               />
               <div>

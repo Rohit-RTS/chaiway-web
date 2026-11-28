@@ -36,13 +36,13 @@ export function RouteLoadingBar() {
           key="route-loader-bar"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.2 }}
           className="fixed top-0 left-0 right-0 z-[10000] h-[3px] pointer-events-none bg-transparent"
         >
           <motion.div
-            className="h-full bg-gradient-to-r from-chai-orange via-amber-400 to-chai-gold shadow-[0_0_10px_#f47b00]"
-            initial={{ width: "0%" }}
-            animate={{ width: `${progress}%` }}
+            className="h-full w-full origin-left bg-gradient-to-r from-chai-orange via-amber-400 to-chai-gold shadow-[0_0_10px_#f47b00]"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: progress / 100 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
           />
         </motion.div>

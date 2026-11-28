@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, MessageSquare, Instagram, Facebook } from "lucide-react";
 import { CONTACT, buildWhatsAppLink } from "@/lib/contact";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const businessHours = [
   { day: "Monday – Friday", hours: "9:00 AM – 7:00 PM", active: true },
@@ -15,20 +16,22 @@ const socials = [
 ];
 
 export function ContactInfo() {
+  const isMobile = useIsMobile();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
+        staggerChildren: isMobile ? 0.05 : 0.1,
+        delayChildren: isMobile ? 0.02 : 0.08,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+    hidden: { opacity: 0, y: isMobile ? 12 : 18 },
+    visible: { opacity: 1, y: 0, transition: { duration: isMobile ? 0.32 : 0.45, ease: "easeOut" } },
   };
 
   return (
@@ -41,8 +44,8 @@ export function ContactInfo() {
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            className="lg:col-span-1 rounded-3xl border border-chai-orange/20 bg-chai-charcoal/70 p-8 space-y-6 text-center flex flex-col items-center justify-between shadow-xl backdrop-blur-md"
+            viewport={{ once: true, amount: 0.1 }}
+            className="lg:col-span-1 rounded-3xl border border-chai-orange/20 bg-chai-charcoal/85 md:bg-chai-charcoal/70 p-8 space-y-6 text-center flex flex-col items-center justify-between shadow-xl md:backdrop-blur-md"
           >
             <motion.h3 variants={itemVariants} className="font-display text-2xl font-bold text-chai-cream text-center w-full">
               Contact Details
@@ -70,7 +73,7 @@ export function ContactInfo() {
               href={`mailto:${CONTACT.email}`}
               className="flex flex-col items-center gap-2 group text-center w-full"
             >
-              <div className="w-12 h-12 rounded-2xl bg-chai-charcoal border border-chai-gold/30 flex items-center justify-center shrink-0 group-hover:bg-chai-gold/10 group-hover:scale-110 transition-all duration-300">
+              <div className="w-12 h-12 rounded-2xl bg-chai-charcoal border border-chai-gold/30 flex items-center justify-center shrink-0 group-hover:bg-chai-gold/10 group-hover:scale-110 transition-[transform,background-color] duration-300">
                 <Mail className="h-5 w-5 text-chai-gold" />
               </div>
               <div className="text-center">
@@ -87,7 +90,7 @@ export function ContactInfo() {
               rel="noreferrer"
               className="flex flex-col items-center gap-2 group text-center w-full"
             >
-              <div className="w-12 h-12 rounded-2xl bg-chai-lime/10 border border-chai-lime/30 flex items-center justify-center shrink-0 group-hover:bg-chai-lime/20 group-hover:scale-110 transition-all duration-300">
+              <div className="w-12 h-12 rounded-2xl bg-chai-lime/10 border border-chai-lime/30 flex items-center justify-center shrink-0 group-hover:bg-chai-lime/20 group-hover:scale-110 transition-[transform,background-color] duration-300">
                 <MessageSquare className="h-5 w-5 text-chai-lime" />
               </div>
               <div className="text-center">
@@ -141,7 +144,7 @@ export function ContactInfo() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-chai-orange/15 bg-chai-black/40 p-3 hover:border-chai-orange/40 hover:bg-chai-orange/10 transition-all duration-300 group text-center"
+                    className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-chai-orange/15 bg-chai-black/40 p-3 hover:border-chai-orange/40 hover:bg-chai-orange/10 transition-[border-color,background-color] duration-250 group text-center"
                   >
                     <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${s.color} flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform`}>
                       <s.icon className="h-4 w-4 text-white" />
@@ -158,17 +161,17 @@ export function ContactInfo() {
 
           {/* Interactive Map Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: isMobile ? 0.98 : 0.95, y: isMobile ? 12 : 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6, boxShadow: "0 25px 40px -10px rgba(234, 88, 12, 0.25)" }}
-            className="lg:col-span-2 rounded-3xl border border-chai-orange/30 overflow-hidden bg-chai-charcoal/50 min-h-[480px] flex flex-col shadow-2xl transition-all duration-500 group"
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: isMobile ? 0.4 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={isMobile ? undefined : { y: -6, boxShadow: "0 25px 40px -10px rgba(234, 88, 12, 0.25)" }}
+            className="lg:col-span-2 rounded-3xl border border-chai-orange/30 overflow-hidden bg-chai-charcoal/50 min-h-[480px] flex flex-col shadow-2xl transition-[border-color,box-shadow,transform] duration-500 group"
           >
             {/* Map Header Bar */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-chai-orange/20 bg-chai-charcoal/90">
               <div className="flex items-center gap-3 text-left">
-                <MapPin className="h-5 w-5 text-chai-orange shrink-0 animate-bounce" />
+                <MapPin className="h-5 w-5 text-chai-orange shrink-0 md:animate-bounce" />
                 <span className="text-sm font-semibold text-chai-cream tracking-wide">
                   Chaiway Headquarters — Nanded, Maharashtra
                 </span>
@@ -177,13 +180,13 @@ export function ContactInfo() {
                 href={CONTACT.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-chai-orange/20 hover:bg-chai-orange/30 border border-chai-orange/40 text-xs font-bold text-chai-cream transition-all shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-chai-orange/20 hover:bg-chai-orange/30 border border-chai-orange/40 text-xs font-bold text-chai-cream transition-colors shrink-0"
               >
                 <span>Open in Maps ↗</span>
               </a>
             </div>
 
-            {/* Animated Embedded Map Frame */}
+            {/* Embedded Map Frame */}
             <div className="flex-1 relative min-h-[420px] w-full overflow-hidden">
               <iframe
                 title="Chaiway Tea Cafe Location Map"
@@ -194,10 +197,10 @@ export function ContactInfo() {
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="grayscale-[20%] opacity-95 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-700 ease-out"
+                className="grayscale-[20%] opacity-95 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-[1.01] transition-[filter,opacity,transform] duration-700 ease-out"
               />
               {/* Floating Map Location Overlay */}
-              <div className="absolute bottom-5 left-5 right-5 sm:right-auto bg-chai-black/90 backdrop-blur-md border border-chai-orange/40 rounded-2xl p-4 shadow-xl max-w-sm text-left flex flex-col items-start">
+              <div className="absolute bottom-5 left-5 right-5 sm:right-auto bg-chai-black/92 md:backdrop-blur-md border border-chai-orange/40 rounded-2xl p-4 shadow-xl max-w-sm text-left flex flex-col items-start">
                 <div className="flex items-center gap-2 mb-1 justify-start">
                   <span className="w-2.5 h-2.5 rounded-full bg-chai-lime animate-pulse" />
                   <p className="text-xs font-extrabold text-chai-cream">{CONTACT.brand}</p>

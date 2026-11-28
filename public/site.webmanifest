@@ -1,0 +1,21 @@
+{
+  "name": "Chaiway Café Franchise",
+  "short_name": "Chaiway Café",
+  "description": "Start your own Chaiway Café franchise with low investment, zero royalty charges, POS-enabled operations, recipe training support, and a mass-market tea café menu loved across India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080604",
+  "theme_color": "#080604",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

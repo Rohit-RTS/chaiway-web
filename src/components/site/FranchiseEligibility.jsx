@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, XCircle, ArrowRight, HandCoins, Briefcase, Leaf, Home, Store, Flame } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const eligibilityItems = [
   { req: "Age 21 and above", required: true },
@@ -68,15 +69,17 @@ const idealProfiles = [
 ];
 
 export function FranchiseEligibility() {
+  const isMobile = useIsMobile();
+
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-16 sm:py-20 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: isMobile ? 0.35 : 0.55 }}
           className="text-center mb-10"
         >
           <span className="chip mb-4 inline-flex">Eligibility</span>
@@ -92,10 +95,10 @@ export function FranchiseEligibility() {
         <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-start mb-12 sm:mb-20">
           {/* Checklist */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={isMobile ? { opacity: 0, y: 16 } : { opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: isMobile ? 0.38 : 0.55 }}
             className="rounded-3xl border border-chai-orange/20 bg-chai-charcoal/60 p-5 sm:p-8"
           >
             <h3 className="font-display text-xl font-bold text-chai-cream mb-6 text-center">Requirements Checklist</h3>
@@ -129,10 +132,10 @@ export function FranchiseEligibility() {
 
           {/* Ideal Profiles */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={isMobile ? { opacity: 0, y: 16 } : { opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: isMobile ? 0.38 : 0.55 }}
           >
             <h3 className="font-display text-xl font-bold text-chai-cream mb-6 text-center">Who This Is Perfect For</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
@@ -141,11 +144,11 @@ export function FranchiseEligibility() {
                 return (
                   <motion.div
                     key={p.title}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.07 }}
-                    className="flex flex-row items-center gap-3 sm:flex-col sm:items-center rounded-2xl border border-chai-orange/15 bg-chai-charcoal/60 p-4 sm:p-5 hover:border-chai-orange/40 hover:bg-chai-charcoal/90 transition-all duration-300 group"
+                    transition={{ delay: isMobile ? i * 0.03 : i * 0.06, duration: 0.32 }}
+                    className="flex flex-row items-center gap-3 sm:flex-col sm:items-center rounded-2xl border border-chai-orange/15 bg-chai-charcoal/60 p-4 sm:p-5 hover:border-chai-orange/40 hover:bg-chai-charcoal/90 transition-[border-color,background-color] duration-250 group"
                   >
                     <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border ${p.border} ${p.badgeBg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-sm`}>
                       <IconComponent className={`w-4 h-4 sm:w-5 sm:h-5 ${p.iconColor}`} />
@@ -173,7 +176,7 @@ export function FranchiseEligibility() {
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-chai-orange to-chai-gold px-8 py-4 text-base font-bold text-[#1a0e00] shadow-[0_12px_36px_-6px_rgba(244,123,0,0.6)] hover:shadow-[0_18px_48px_-6px_rgba(244,123,0,0.9)] hover:-translate-y-0.5 transition-all duration-300"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-chai-orange to-chai-gold px-8 py-4 text-base font-bold text-[#1a0e00] shadow-[0_12px_36px_-6px_rgba(244,123,0,0.6)] hover:shadow-[0_18px_48px_-6px_rgba(244,123,0,0.9)] hover:-translate-y-0.5 transition-[transform,box-shadow] duration-300"
           >
             Submit Your Application <ArrowRight className="h-5 w-5" />
           </Link>

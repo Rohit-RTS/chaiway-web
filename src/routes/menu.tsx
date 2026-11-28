@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MenuHero } from "@/components/site/MenuHero";
 import { FullMenu } from "@/components/site/FullMenu";
 import { CTASection } from "@/components/site/CTASection";
+import { menuCategories } from "@/data/menu";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/menu")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Chaiway Café Full Menu" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Chaiway Café Full Menu & Prices" },
+      { name: "twitter:description", content: "50+ menu items starting at ₹12. Kadak chai, pizza, burgers, Maggi, shakes & more." },
       { name: "twitter:image", content: "https://www.chaiwaychai.com/assets/logo.jpeg" },
       { name: "twitter:image:alt", content: "Chaiway Café Full Menu" },
     ],
@@ -29,12 +32,23 @@ export const Route = createFileRoute("/menu")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Menu",
-          name: "Chaiway Café Menu",
-          hasMenuSection: [
-            { "@type": "MenuSection", name: "Tea", description: "Kadak Masala, Kullad, Tandoor & Green Tea" },
-            { "@type": "MenuSection", name: "Pizza", description: "6-inch and 8-inch vegetarian pizzas" },
-            { "@type": "MenuSection", name: "Burgers & Snacks", description: "Veg burgers, fries, pops, and sandwiches" },
+          "@graph": [
+            {
+              "@type": "Menu",
+              name: "Chaiway Café Menu",
+              hasMenuSection: menuCategories.map((cat) => ({
+                "@type": "MenuSection",
+                name: cat.name,
+                description: cat.tagline || cat.name,
+              })),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://www.chaiwaychai.com/" },
+                { "@type": "ListItem", position: 2, name: "Menu", item: "https://www.chaiwaychai.com/menu" },
+              ],
+            },
           ],
         }),
       },
