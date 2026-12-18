@@ -121,7 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               numberOfEmployees: { "@type": "QuantitativeValue", minValue: 10, maxValue: 100 },
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Ashok Nagar Rd, opposite SBI Bank, beside Union Bank, Ashok Nagar, Vishnu Nagar",
+                streetAddress: "Chaiway Corporate Office, S-6, 2nd Floor, Bajaj Galaxy, Canol Road",
                 addressLocality: "Nanded",
                 addressRegion: "Maharashtra",
                 postalCode: "431605",
@@ -147,7 +147,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               parentOrganization: { "@id": "https://www.chaiwaychai.com/#organization" },
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Ashok Nagar Rd, opposite SBI Bank, beside Union Bank, Ashok Nagar, Vishnu Nagar",
+                streetAddress: "Chaiway Corporate Office, S-6, 2nd Floor, Bajaj Galaxy, Canol Road",
                 addressLocality: "Nanded",
                 addressRegion: "Maharashtra",
                 postalCode: "431605",

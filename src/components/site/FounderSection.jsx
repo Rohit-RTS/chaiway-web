@@ -169,7 +169,7 @@ export function FounderSection() {
                         : "bg-chai-charcoal border border-chai-orange/30"
                     }`}>
                       <span className={`text-[9px] font-extrabold ${ev.highlight ? "text-[#1a0e00]" : "text-chai-gold"}`}>
-                        {ev.year.slice(-2)}
+                        {ev.year.replace(/\D/g, "").slice(-2)}
                       </span>
                     </div>
                   </motion.div>
